@@ -178,7 +178,7 @@ class DatasetStock_PRED(Dataset):
         seq_x = self.data[position-self.feature_day_len+1:position+1, :, -self.feature_len:].transpose(1,0,2) #[days, num_stocks, feature]-> [num_stocks, days, feature]
         seq_x_dec = seq_x[:, -1:, :]
 
-        seq_y = self.label[self.label_type, index, :]
+        seq_y = self.label[self.label_type, position, :]
         return seq_x, seq_x_dec, seq_y
     
     def __len__(self):
@@ -209,8 +209,8 @@ class DatasetStock(Dataset):
         data1 = self.data[position, :, :-self.feature_len] #[num_stocks, cov+technical]
         data2 = self.data[position-self.feature_day_len+1:position+1, :, -self.feature_len:].transpose(1,0,2) #[days, num_stocks, feature]-> [num_stocks, days, feature]
         
-        label1 = self.label[0, index, :]
-        label2 = self.label[1, index, :]
+        label1 = self.label[0, position, :]
+        label2 = self.label[1, position, :]
         return data1, data2, label1, label2
     
     def __len__(self):
